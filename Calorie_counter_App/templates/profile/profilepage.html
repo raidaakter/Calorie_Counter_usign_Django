@@ -1,0 +1,94 @@
+{% extends 'master/base.html' %}
+{% block content %}
+  <!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <title>Profile</title>
+      <style>
+        body {
+          background: #ffe4e8;
+          font-family: Arial, sans-serif;
+          height: 100vh;
+          margin: 0;
+        }
+        a {
+          text-decoration: none;
+        }
+        .profile-card {
+          background: #fff9fb;
+          padding: 30px 40px;
+          border-radius: 15px;
+          box-shadow: 0 8px 20px rgba(214, 51, 108, 0.25);
+          width: 320px;
+          margin: 0 auto;
+          text-align: center;
+        }
+        
+        .profile-card h2 {
+          color: #d6336c;
+          margin-bottom: 25px;
+          font-weight: 700;
+          font-size: 28px;
+        }
+        
+        .profile-info {
+          text-align: left;
+          font-size: 18px;
+          color: #a83257;
+          line-height: 1.6;
+        }
+        
+        .profile-info div {
+          margin-bottom: 12px;
+        }
+        
+        .label {
+          font-weight: 600;
+          color: #d6336c;
+        }
+        .update-btn {
+          background-color: #d6336c;
+          color: white;
+          border: none;
+          padding: 12px 25px;
+          border-radius: 8px;
+          font-size: 16px;
+          font-weight: 700;
+          cursor: pointer;
+          transition: background-color 0.3s;
+          box-shadow: 0 4px 8px rgba(214, 51, 108, 0.3);
+        }
+        
+        .update-btn:hover {
+          background-color: #b32e59;
+        }
+      </style>
+    </head>
+    <body>
+      <div class="profile-card">
+        <h2>Profile</h2>
+        <div class="profile-info">
+          <div>
+            <span class="label">Name:</span> {{ profile.user.first_name }} {{ profile.user.last_name }}
+          </div>
+          <div>
+            <span class="label">Age:</span> {{ profile.age}} Years
+          </div>
+          <div>
+            <span class="label">Gender:</span> {{ profile.gender}}
+          </div>
+          <div>
+            <span class="label">Height:</span> {{ profile.height}} Cm
+          </div>
+          <div>
+            <span class="label">Weight:</span> {{ profile.weight }} Kg
+          </div>
+          
+          <a href="{% url 'update_Profile' %}" class="update-btn">Update Profile</a>
+        </div>
+      </div>
+    </body>
+  </html>
+{% endblock %}

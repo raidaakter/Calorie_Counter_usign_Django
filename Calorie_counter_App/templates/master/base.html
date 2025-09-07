@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      {% block title %}
+        FlowerBase
+      {% endblock %}
+    </title>
+    <style>
+      body {
+        background: #ffe4e8;
+        font-family: Arial, sans-serif;
+        height: 100vh;
+        margin: 0;
+      }
+      .container {
+        background: #fff9fb;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(255, 182, 193, 0.3);
+        width: 320px;
+        text-align: center;
+      }
+      h1 {
+        color: #d6336c;
+        margin-bottom: 20px;
+      }
+      nav {
+        background: #fff0f4;
+        padding: 10px 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(214, 51, 108, 0.2);
+        margin-bottom: 20px;
+      }
+      
+      nav ul {
+        list-style: none;
+        display: flex; /* Makes the navbar horizontal */
+        justify-content: center; /* Center items horizontally */
+        gap: 30px; /* Space between links */
+        padding: 0;
+        margin: 0;
+      }
+      
+      nav ul li a {
+        text-decoration: none;
+        color: #d6336c;
+        font-weight: 600;
+        font-size: 16px;
+        transition: color 0.3s;
+        padding: 8px 12px;
+        border-radius: 6px;
+      }
+      
+      nav ul li a:hover {
+        background-color: #d6336c;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    {% include 'master/navbar.html' %}
+    {% block content %}
+
+    {% endblock %}
+  </body>
+</html>

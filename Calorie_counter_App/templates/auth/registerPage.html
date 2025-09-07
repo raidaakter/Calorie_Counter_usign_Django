@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Register</title>
+    <style>
+      /* Basic reset */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        background: linear-gradient(135deg, #ffd1dc, #f8cdda);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      
+      .register-container {
+        background: #fff9fb;
+        padding: 40px 30px;
+        border-radius: 12px;
+        box-shadow: 0 8px 16px rgba(255, 182, 193, 0.3);
+        width: 500px;
+        text-align: center;
+        margin: 20px 0;
+      }
+      
+      .flower-icon {
+        font-size: 48px;
+        margin-bottom: 10px;
+      }
+      
+      h2 {
+        color: #d6336c;
+        margin-bottom: 25px;
+        font-weight: 700;
+      }
+      
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      
+      label {
+        text-align: left;
+        font-weight: 600;
+        color: #a83257;
+      }
+      
+      input {
+        padding: 12px 15px;
+        border-radius: 8px;
+        border: 2px solid #f8cdda;
+        font-size: 16px;
+        transition: border-color 0.3s;
+      }
+      
+      input:focus {
+        border-color: #d6336c;
+        outline: none;
+      }
+      
+      button {
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background: #d6336c;
+        color: white;
+        font-weight: 700;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        margin-top: 10px;
+      }
+      
+      button:hover {
+        background-color: #b32e59;
+      }
+      
+      .login-btn {
+        margin-top: 20px;
+        background: none;
+        border: none;
+        color: #d6336c;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: underline;
+        font-size: 14px;
+        transition: color 0.3s;
+      }
+      
+      .login-btn:hover {
+        color: #b32e59;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="register-container">
+      <div class="flower-icon">🌸</div>
+      <h2>Register</h2>
+      <form action="" method="POST">
+        {% csrf_token %}
+        <label for="first_name">First Name</label>
+        <input type="text" id="first_name" name="first_name" placeholder="Enter first name" required />
+
+        <label for="last_name">Last Name</label>
+        <input type="text" id="last_name" name="last_name" placeholder="Enter last name" required />
+
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Enter username" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter email" required />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter password" required />
+
+        <label for="confirm_password">Confirm Password</label>
+        <input type="password" id="confirm_password" name="confirm_password" placeholder="confirm_password" required />
+
+        <button type="submit">Register</button>
+      </form>
+      <a href="{% url 'loginPage' %}" class="login-btn">Already have an account?</a>
+    </div>
+  </body>
+</html>

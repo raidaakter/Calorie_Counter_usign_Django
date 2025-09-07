@@ -1,0 +1,382 @@
+{% extends 'master/base.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Flowerbase — Calorie Dashboard</title>
+  <style>
+    :root {
+      --bg: #fff9fb;
+      --card: #ffffff;
+      --ink: #2a2630;
+      --muted: #6b6475;
+      --accent: #ff7bbd;
+      --accent-2: #ffd166;
+      --accent-3: #88e0c9;
+      --ring: #e6d7df;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans";
+      background: radial-gradient(1200px 700px at 100% -10%, #ffe3f0 0%, transparent 60%),
+        radial-gradient(900px 600px at -10% 110%, #fff1d6 0%, transparent 60%),
+        var(--bg);
+      color: var(--ink);
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: clamp(16px, 3vw, 40px) auto;
+      padding: 0 16px 40px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    header .flower {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+
+    header .flower::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: inset 0 0 0 3px #fff6fb;
+    }
+
+    h1 {
+      font-size: clamp(20px, 2.2vw, 28px);
+      margin: 0
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+
+    .card {
+      grid-column: span 12;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    @media (min-width:720px) {
+      .span-4 {
+        grid-column: span 4
+      }
+
+      .span-8 {
+        grid-column: span 8
+      }
+
+      .span-6 {
+        grid-column: span 6
+      }
+    }
+
+    .kpi {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kpi .meta {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .pill {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .rose {
+      background: var(--accent)
+    }
+
+    .gold {
+      background: var(--accent-2);
+      color: #6b5200
+    }
+
+    .mint {
+      background: var(--accent-3);
+      color: #0f3a33
+    }
+
+    .kpi .label {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .3px;
+      text-transform: uppercase
+    }
+
+    .kpi .value {
+      font-size: 28px;
+      font-weight: 800
+    }
+
+    .progress {
+      --size: 180px;
+      --pct: 0;
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: conic-gradient(var(--accent) calc(var(--pct)*1%), var(--ring) 0);
+      display: grid;
+      place-items: center;
+      margin: auto;
+      position: relative;
+    }
+
+    .progress::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      background: var(--card);
+    }
+
+    .progress .center {
+      position: relative;
+      text-align: center;
+    }
+
+    .progress .big {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .progress .small {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .list {
+      margin-top: 6px
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 4px;
+      border-bottom: 1px dashed #eee;
+    }
+
+    .row:last-child {
+      border-bottom: none
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 20px;
+      background: #fff7fb;
+      color: #6a2c4f;
+      font-weight: 600;
+    }
+
+    .row .cal {
+      font-weight: 700
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 10px
+    }
+
+    /* Action buttons */
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      font-size: 12px;
+      padding: 4px 10px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all .2s ease;
+      font-weight: 600;
+    }
+
+    .btn-edit {
+      background: var(--accent-3);
+      color: #0f3a33;
+    }
+
+    .btn-edit:hover {
+      opacity: .8;
+    }
+
+    .btn-del {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-del:hover {
+      opacity: .8;
+    }
+
+    .flower-btn {
+      position: relative;
+      display: flex;
+      text-decoration: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      background: radial-gradient(circle at 30% 30%, #ff7bbd 0%, #ff579a 60%, #e63782 100%);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, .15);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .flower-btn::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50px;
+      background: conic-gradient(from 0deg, #ff7bbd, #ffd166, #88e0c9, #ff7bbd);
+      z-index: -1;
+      opacity: 0.8;
+      filter: blur(8px);
+    }
+
+    .flower-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
+    }
+
+    .flower-btn:active {
+      transform: scale(.97);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="flower" aria-hidden="true"></div>
+      <div>
+        <h1>Your Calorie Dashboard</h1>
+        <div class="sub" id="dateLine">Today</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- KPIs -->
+      <section class="card span-4">
+        <div class="kpi">
+          <div class="meta">
+            <div class="pill rose">R</div>
+            <div>
+              <div class="label">Required</div>
+              <div class="value" id="reqVal">{{ calory_required }} kcal</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card span-4">
+        <div class="kpi">
+          <div class="meta">
+            <div class="pill gold">C</div>
+            <div>
+              <div class="label">Consumed (Today)</div>
+              <div class="value" id="conVal">{{ calory_consumed }} kcal</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card span-4">
+        <div class="kpi">
+          <div class="meta">
+            <div class="pill mint">L</div>
+            <div>
+              <div class="label">Left for Today</div>
+              <div class="value" id="leftVal">{{ calory_needed }} kcal</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Meals with actions -->
+      <section class="card">
+        <h3 style="margin:0 0 8px 2px;">Consumed Items</h3>
+        <div class="list" id="mealList">
+
+          {% for item in today_consume_items %}
+          <div class="row">
+            <span class="chip">🍽️ {{ item.item_name }}</span>
+            <span class="cal">{{ item.calorie_consumed }} kcal</span>
+            <div class="actions">
+              <a href="{% url 'edit_calorie' item.id %}" class="btn btn-edit">Edit</a>
+              <a href="{% url 'delete_calorie' item.id %}" class="btn btn-del">Delete</a> 
+            </div>
+          </div>
+          {% empty %}
+          <p>No consumed items yet.</p>
+          {% endfor %}
+
+        </div>
+        <div class="hint">Manage or update your consumed items here.</div><br>
+
+        <a href="{% url 'add_calorie' %}" class="flower-btn">Add Calorie</a>
+      </section>
+</body>
+
+</html>
+
+{% endblock content %}
